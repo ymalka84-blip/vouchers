@@ -40,9 +40,11 @@ iframe{display:block;border:0;width:100%;height:100%;background:#fdf7ee}
   if(q.get('join'))add('join','1');
   // the voucher page asks which link was opened (Google may drop the parameters on the way)
   window.addEventListener('message',function(e){
-    if(e.data!=='zh-params'||!e.source)return;
+    if(!e.source)return;
     if(!/(^|\.)googleusercontent\.com$/.test(new URL(e.origin).hostname)&&e.origin!==location.origin)return;
-    e.source.postMessage({zh:location.search},e.origin);
+    if(e.data==='zh-params'){e.source.postMessage({zh:location.search},e.origin);return}
+    // the page shows a customer's card: make the address the card's, so "add to home screen" keeps the card
+    if(e.data&&typeof e.data.zhSet==='string'&&/^\?(m=M[A-Z0-9]{9}|join=1)$/.test(e.data.zhSet)){try{history.replaceState(null,'',location.pathname+e.data.zhSet)}catch(x){}}
   });
   var f=document.createElement('iframe');
   f.src=url;f.title='שוברי זהבה';f.allow='camera; clipboard-write; web-share';
