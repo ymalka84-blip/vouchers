@@ -38,6 +38,12 @@ iframe{display:block;border:0;width:100%;height:100%;background:#fdf7ee}
   if(c&&/^ZH-?[A-Za-z0-9]{8}$/.test(c))add('c',c.toUpperCase());
   if(m&&/^M[A-Za-z0-9]{9}$/.test(m))add('m',m.toUpperCase());
   if(q.get('join'))add('join','1');
+  // the voucher page asks which link was opened (Google may drop the parameters on the way)
+  window.addEventListener('message',function(e){
+    if(e.data!=='zh-params'||!e.source)return;
+    if(!/(^|\.)googleusercontent\.com$/.test(new URL(e.origin).hostname)&&e.origin!==location.origin)return;
+    e.source.postMessage({zh:location.search},e.origin);
+  });
   var f=document.createElement('iframe');
   f.src=url;f.title='שוברי זהבה';f.allow='camera; clipboard-write; web-share';
   f.onload=function(){splash.classList.add('off')};
