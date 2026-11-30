@@ -33,8 +33,11 @@ iframe{display:block;border:0;width:100%;height:100%;background:#fdf7ee}
   var url=document.querySelector('meta[name=app-url]').content.trim();
   var msg=document.getElementById('msg'),splash=document.getElementById('splash');
   if(url.indexOf('PASTE-YOUR-ID')>=0){msg.textContent='צריך להדביק את כתובת הדף בקובץ index.html';return}
-  var c=new URLSearchParams(location.search).get('c');
-  if(c&&/^ZH-?[A-Za-z0-9]{8}$/.test(c))url+=(url.indexOf('?')<0?'?':'&')+'c='+encodeURIComponent(c.toUpperCase());
+  var q=new URLSearchParams(location.search),add=function(k,v){url+=(url.indexOf('?')<0?'?':'&')+k+'='+encodeURIComponent(v)};
+  var c=q.get('c'),m=q.get('m');
+  if(c&&/^ZH-?[A-Za-z0-9]{8}$/.test(c))add('c',c.toUpperCase());
+  if(m&&/^M[A-Za-z0-9]{9}$/.test(m))add('m',m.toUpperCase());
+  if(q.get('join'))add('join','1');
   var f=document.createElement('iframe');
   f.src=url;f.title='שוברי זהבה';f.allow='camera; clipboard-write; web-share';
   f.onload=function(){splash.classList.add('off')};
