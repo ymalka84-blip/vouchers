@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- ===== https://script.google.com/macros/s/AKfycbxythGIDHokjXZG54ekE67cHYMaPFoIbWv1SSHGuCyV5d_drsYGq02S5wPQjiKL5B-h/exec ===== -->
+<meta name="app-url" content="https://script.google.com/macros/s/PASTE-YOUR-ID-HERE/exec">
+<!-- ===================================================================== -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>שוברי זהבה</title>
+<meta name="theme-color" content="#1d5a2f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="שוברי זהבה">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+html,body{margin:0;height:100%;background:#1d5a2f;overflow:hidden}
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;font-family:Arial,sans-serif}
+iframe{display:block;border:0;width:100%;height:100%;background:#fdf7ee}
+#splash{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:22px;background:#f9d9de;color:#1d4a2f;transition:opacity .3s}
+#splash img{width:200px;height:200px}
+#splash p{margin:0;font-size:16px;opacity:.85}
+#splash.off{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#splash{transition:none}}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt=""><p id="msg">טוען…</p></div>
+<script>
+(function(){
+  var url=document.querySelector('meta[name=app-url]').content.trim();
+  var msg=document.getElementById('msg'),splash=document.getElementById('splash');
+  if(url.indexOf('PASTE-YOUR-ID')>=0){msg.textContent='צריך להדביק את כתובת הדף בקובץ index.html';return}
+  var c=new URLSearchParams(location.search).get('c');
+  if(c&&/^ZH-?[A-Za-z0-9]{8}$/.test(c))url+=(url.indexOf('?')<0?'?':'&')+'c='+encodeURIComponent(c.toUpperCase());
+  var f=document.createElement('iframe');
+  f.src=url;f.title='שוברי זהבה';f.allow='camera; clipboard-write; web-share';
+  f.onload=function(){splash.classList.add('off')};
+  setTimeout(function(){splash.classList.add('off')},8000);
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
